@@ -155,3 +155,38 @@ Read from the bottom for the latest handoff. Each checkpoint supersedes the prev
 - Pending — Check source for secrets, publish the first commit, provision the free web and database services and verify the link.
 - Known issues — Hosting connections still need to be checked after sign-in.
 - Next — Push only the reviewed application files and configure the hosting services.
+
+## 23 · First public push
+
+- Completed — Scanned all 41 staged files for local secrets then published main to https://github.com/Shivansh3187/caretime. Initial commit 5a64d8f excludes .env.
+- Pending — Provision free cloud resources, configure access and verify live deployment.
+- Known issues — The public source URL is available. The app still needs hosting.
+- Next — Check the signed-in Render and MongoDB dashboards.
+
+## 24 · Isolated cloud database
+
+- Completed — Created Caretime Demo in Atlas and started its free Singapore cluster. Kept the existing paused project untouched and disabled automatic network setup and sample data.
+- Pending — Scoped database access, Render web service, network allowlist and public verification.
+- Known issues — Atlas is still provisioning. No external database access has been configured yet.
+- Next — Create the limited database user and configure the free web service.
+
+## 25 · Database user and web service settings
+
+- Completed — Confirmed the Singapore Atlas cluster is active. Created caretime_app with readWrite on caretime_demo only. Connected the public GitHub source in Render and selected Singapore and the $0 monthly plan.
+- Pending — Create the Render service, authorize just its outbound IPs in Atlas, supply its database URI and check the public app.
+- Known issues — Atlas requires a network rule before it shows the driver URI. Render displays its IPs after the service exists.
+- Next — Obtain the Render service outbound addresses and apply the scoped network settings.
+
+## 26 · Free web service created
+
+- Completed — Created caretime-shivansh3187 on Render Free in Singapore with /healthz, manual deployment and the reviewed build and start commands. Identified both outbound ranges.
+- Pending — Update affected dependencies, configure approved hosted credentials and Atlas access, redeploy and verify the URL.
+- Known issues — Automatic approval review blocked entry of generated credentials into Render pending explicit approval. The initial build also reported three critical npm audit findings. The database URI is not configured.
+- Next — Update MongoDB adapters and run audit, tests and production build before redeploying.
+
+## 27 · Dependency remediation
+
+- Completed — Updated connect-mongo and the temporary MongoDB runner to use MongoDB driver 7.10.1. npm audit now reports zero vulnerabilities. All 15 integration tests passed and Vite built successfully.
+- Pending — Apply approved Atlas network rules and private Render settings, deploy the updated main branch and verify the live application.
+- Known issues — Render cannot start the app without Atlas connectivity and the hosted secrets. No new credentials were committed.
+- Next — Use the two Render Singapore outbound ranges in the isolated Atlas project once approved, then add private service settings and deploy the latest commit.
