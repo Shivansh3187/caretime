@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: caretime-shivansh3187
+    runtime: node
+    region: singapore
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run seed && npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.15.0"
+      - key: NODE_ENV
+        value: production
+      - key: CARETIME_DEMO
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_PATIENT_PASSWORD
+        generateValue: true
+      - key: DEMO_DOCTOR_PASSWORD
+        generateValue: true

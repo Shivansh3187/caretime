@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+tmp/
+coverage/
+*.log
+.local/
+demo-credentials.txt
+.DS_Store

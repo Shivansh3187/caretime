@@ -1,0 +1,157 @@
+@import "tailwindcss" source("./");
+
+:root {
+  font-family: 'Manrope Variable', sans-serif;
+  color: #152942;
+  background: #f7fafc;
+  --teal: #007f78;
+  --line: #dfe7ee;
+  --muted: #55697f;
+  font-weight: 500;
+}
+body:has(dialog[open]) { overflow: hidden }
+button, select { cursor: pointer }
+button { font-weight: 700 }
+button:disabled { opacity: .6; cursor: wait }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #53c7c6; outline-offset: 2px }
+svg { flex-shrink: 0; stroke-width: 1.9 }
+h1, h2, h3, .brand { font-weight: 800; line-height: 1.22; letter-spacing: -.035em }
+h1 { font-size: clamp(32px, 3.5vw, 46px) }
+h2 { font-size: 24px }
+h3 { font-size: 19px; letter-spacing: -.025em }
+.muted { color: var(--muted) }
+.shell { width: min(1140px, 91%); margin-inline: auto }
+main { padding: 30px 0 64px }
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px }
+.brand, nav, nav button, .plain, .primary, .secondary, .icon, .state, .control, .toast, .visit, .tabs {
+  display: flex; align-items: center; gap: 9px;
+}
+.brand { font-size: 26px; letter-spacing: -.055em }
+.brand img { width: 38px }
+nav { gap: 32px; align-self: stretch }
+nav button { height: 100%; font-size: 15px; color: #52647a; border-bottom: 3px solid transparent; padding-top: 3px }
+nav button[aria-current], .tabs button[aria-pressed=true] { color: var(--teal); border-color: var(--teal) }
+.plain, .icon { padding: 9px; justify-content: center }
+.plain:hover, .icon:hover, nav button:hover, .link { color: var(--teal) }
+.primary, .secondary { justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 10px; font-size: 15px }
+.primary { background: var(--teal); color: white }
+.primary:hover { background: #006d67 }
+.secondary { background: white; border: 1px solid #becfd8; color: var(--teal) }
+.secondary:hover, .choice:hover { background: #edfaf9; border-color: var(--teal) }
+.link:hover { text-decoration: underline }
+.avatar, .count { background: #def4f2; color: #006c68; border-radius: 30px; font-weight: 800; text-align: center }
+.avatar { width: 36px; line-height: 36px }
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 22px;
+  background: linear-gradient(108deg, #e7f7f8 5%, #dcf8f6 70%, #d5f5f4);
+  padding: 40px 4%;
+}
+.hero img {
+  position: absolute; z-index: -1; right: 2.5%; top: 0; height: 100%; width: 36%;
+  object-fit: contain; mask-image: linear-gradient(90deg, transparent, black 14%, black 87%, transparent);
+}
+.hero p { font-size: 17px; color: #415d71; margin: 9px 0 26px }
+.searchbar {
+  display: flex; align-items: center; width: min(615px, 62%); padding: 5px 0;
+  background: white; border: 1px solid #d9e7ea; border-radius: 13px; box-shadow: 0 4px 12px #1654630b;
+}
+.control { position: relative; font-size: 15px; color: #526b80; min-width: 0 }
+.control svg { position: absolute; pointer-events: none; left: 17px }
+.control svg:last-child { left: auto; right: 16px }
+.control input, .control select { appearance: none; width: 100%; padding: 12px 12px 12px 49px; color: #21374d; border-radius: 9px }
+.control input::placeholder { color: #698093 }
+.control select { font-weight: 650; padding-right: 39px }
+.filter { width: 224px; flex-shrink: 0 }
+.filter:before { content: ''; width: 1px; background: var(--line); height: 26px }
+.results { display: flex; justify-content: space-between; align-items: center; margin: 32px 0 18px }
+.results h2 { display: flex; align-items: center; gap: 11px }
+.count { font-size: 14px; min-width: 28px; line-height: 26px; padding-inline: 7px }
+.sort { background: white; border: 1px solid var(--line); border-radius: 10px; font-size: 14px }
+.sort select { padding: 9px 35px 9px 39px; field-sizing: content }
+.sort svg { left: 14px }
+.sort svg:last-child { right: 12px }
+.card { background: white; border-radius: 17px; border: 1px solid var(--line); box-shadow: 0 3px 9px #23344906 }
+.doctor { display: flex; flex-direction: column; padding: 23px }
+.doctor > div:first-child { flex: 1 }
+.portrait { width: 86px; aspect-ratio: 1; flex-shrink: 0; border-radius: 50%; background: url('/doctors.png') no-repeat; background-size: 300% 200% }
+.verified { color: white; fill: #128cc9 }
+.specialty { font-size: 15px; font-weight: 700; color: var(--teal); margin: 4px 0 7px }
+.availability { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 14px; flex-wrap: wrap;
+  border-top: 1px solid #e6edf1; padding: 17px 0; margin-top: 20px; color: var(--muted) }
+.availability strong { color: #213750 }
+.dot { background: #1cb47f; height: 8px; width: 8px; border-radius: 50% }
+.doctor .primary { gap: 11px }
+
+dialog { width: min(94vw, 490px); max-height: 92dvh; border-radius: 20px; padding: 26px; margin: auto; color: inherit }
+dialog::backdrop { background: #0d213f75 }
+dialog .portrait { width: 62px }
+label { font-weight: 700; font-size: 15px }
+label input, label select { display: block; width: 100%; border: 1px solid #bfced8; padding: 11px; border-radius: 10px; margin-top: 6px; font-weight: 500 }
+.date { width: auto; margin: 0; padding: 7px }
+.state { padding: 40px 10px; justify-content: center; flex-wrap: wrap; color: var(--muted) }
+[role=alert] { padding: 10px; border-radius: 8px; color: #a02e32; background: #fff1f2; margin: 8px 0 }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #123e48; color: white; padding: 14px 22px; border-radius: 12px; width: max-content; max-width: 94% }
+.choice { padding: 10px 1px; border-radius: 9px; border: 1px solid #ccdae2; font-size: 14px }
+.choice[aria-pressed=true] { color: white; background: var(--teal); border-color: var(--teal) }
+.summary { padding: 18px; background: #e6f8f6; border-radius: 10px }
+.dashboard { max-width: 910px; margin: 18px auto }
+.dashboard h1 { font-size: 34px }
+.tabs { gap: 25px; margin: 24px 0; border-bottom: 1px solid var(--line) }
+.tabs button { padding: 12px 0; border-bottom: 3px solid transparent }
+.visit { padding: 22px; gap: 18px; flex-wrap: wrap }
+.visit p { font-size: 14px; margin-top: 4px }
+.badge { padding: 5px 12px; font-size: 13px; font-weight: 750; text-transform: capitalize; border-radius: 20px }
+.booked { background: #e4f3ff; color: #185891 }
+.completed { background: #def8ed; color: #026846 }
+.cancelled { background: #ffebef; color: #a33348 }
+
+@media(max-width: 1120px) {
+  .shell { width: 94% }
+  .doctor { padding: 17px }
+  .portrait { width: 70px }
+  .doctor h3 { font-size: 17px }
+  .availability { font-size: 13px }
+  .filter { width: 206px }
+  .hero { padding: 32px 3% }
+}
+@media(max-width: 900px) {
+  .bar { flex-wrap: wrap; padding-top: 12px }
+  nav { order: 3; width: 100%; justify-content: center; height: 55px }
+  .hero img { right: 0; top: 2%; height: 63%; width: 30% }
+  .searchbar { width: 100%; max-width: none }
+  .hero p { max-width: 68%; font-size: 15px }
+}
+@media(max-width: 640px) {
+  .shell { width: 91% }
+  main { padding-top: 18px }
+  .brand { font-size: 21px; gap: 5px }
+  .brand img { width: 30px }
+  .bar .primary, .plain { min-height: 36px; font-size: 14px; padding: 7px 10px }
+  .bar > div { gap: 3px }
+  nav { gap: 20px; height: 50px }
+  nav button { font-size: 13px; gap: 5px }
+  .hero { padding: 21px 16px 16px; border-radius: 17px }
+  .hero h1 { font-size: clamp(22px, 6vw, 30px) }
+  .hero p { font-size: 13px; margin: 6px 0 16px; max-width: 67% }
+  .hero img { height: 46%; width: 34%; top: 1% }
+  .searchbar { display: block; padding: 0 4px }
+  .filter { border-top: 1px solid var(--line); width: 100% }
+  .filter:before { display: none }
+  .control input, .filter select { padding: 11px 12px 11px 40px; font-size: 14px }
+  .control svg { left: 11px }
+  .results { margin: 22px 0 13px }
+  h2 { font-size: 21px }
+  .sort select { padding-left: 32px }
+  .doctor { padding: 20px }
+  .portrait { width: 78px }
+  .availability { margin-top: 15px; padding: 14px 0; font-size: 13px }
+  dialog { padding: 18px }
+  .choice { font-size: 12px }
+  .tabs { gap: 18px; font-size: 14px }
+  .visit { padding: 17px; gap: 12px }
+  .visit > svg { display: none }
+  .visit > div { width: 100% }
+  .dashboard h1 { font-size: 27px }
+}
