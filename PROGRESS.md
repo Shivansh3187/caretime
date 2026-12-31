@@ -190,3 +190,24 @@ Read from the bottom for the latest handoff. Each checkpoint supersedes the prev
 - Pending — Apply approved Atlas network rules and private Render settings, deploy the updated main branch and verify the live application.
 - Known issues — Render cannot start the app without Atlas connectivity and the hosted secrets. No new credentials were committed.
 - Next — Use the two Render Singapore outbound ranges in the isolated Atlas project once approved, then add private service settings and deploy the latest commit.
+
+## 28 · Atlas network access
+
+- Completed — After user approval, added and verified only the two Render Singapore outbound CIDRs in Caretime Demo. Both show Active. Confirmed the Atlas driver host.
+- Pending — Configure the four approved private Render settings, deploy updated main and verify both roles over HTTPS.
+- Known issues — The previous service start failed safely before database initialization.
+- Next — Set environment values and build the latest commit.
+
+## 29 · Private settings and deployment
+
+- Completed — Restored the interrupted session, refreshed the app-only database credential and saved the four approved variables privately in Render. Started a manual deployment of a370d50.
+- Pending — Verify public health, directory and sign-ins for both roles. Resolve the additional network rule if approved.
+- Known issues — The Atlas list changed after checkpoint 28. Requested a separate review of the additional rule. Render is checking readiness.
+- Next — Check the public HTTPS endpoints and both demo logins.
+
+## 30 · Hosted verification
+
+- Completed — Render marked a370d50 Live. The public HTTPS health endpoint returned 200 and ready=true. Verified six doctors and signed in as patient and doctor, checked the same past visit and the hours editor, then logged out. Added the live link and updated the interview guide.
+- Pending — No remaining deployment steps. A separate network access review is pending.
+- Known issues — Free service can sleep after inactivity. Full booking mutations were tested locally so the public demo visit remains available.
+- Next — Open https://caretime-shivansh3187.onrender.com/ before the interview. Retrieve the two hosted demo passwords privately from the service Environment page.

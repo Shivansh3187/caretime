@@ -1,5 +1,9 @@
 # Caretime
 
+**[Open the live demo](https://caretime-shivansh3187.onrender.com/)** · [Service health](https://caretime-shivansh3187.onrender.com/healthz)
+
+The free service can take about a minute to wake up after inactivity. Use **Sign up** with fictional details to try the patient workflow. Doctor access uses pre-created demo accounts shared privately.
+
 A small appointment booking application for a fictional clinic. Patients can find doctors and book 30-minute visits. Doctors set weekly hours and manage their own schedules. The React build and JSON API run as one Express application backed by MongoDB.
 
 This is an internship demo. Use made-up information only. No real appointments are made.
@@ -48,7 +52,7 @@ The seed upserts demo accounts by email and role, updates password hashes and pr
 | --- | --- |
 | `MONGODB_URI` | MongoDB connection string including the database name |
 | `SESSION_SECRET` | Random signing secret, at least 32 characters |
-| `DEMO_PATIENT_PASSWORD` and `DEMO_DOCTOR_PASSWORD` | Used by the seed. Render generates separate demo passwords for the hosted instance |
+| `DEMO_PATIENT_PASSWORD` and `DEMO_DOCTOR_PASSWORD` | Used by the seed. The hosted instance uses separate demo passwords stored privately in Render |
 | `CARETIME_DEMO` | Production seeding requires the literal value `true` and a database named `caretime_demo` |
 | `PORT` | Express port, default 3000 |
 | `NODE_ENV` | Use development for local HTTP. Production requires HTTPS and assumes one trusted reverse proxy |
@@ -189,6 +193,8 @@ Tests cover session creation and logout, public filtering, UTC storage, concurre
 ## Deployment and limitations
 
 ### Hosted interview demo
+
+The live demo runs on a Render Free web service and a separate MongoDB Atlas free cluster in Singapore. The service was configured manually from the public repository with the settings in `render.yaml`. The following steps describe how to reproduce it with a Blueprint.
 
 1. Use a dedicated [Atlas free cluster](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/). Create a database user limited to readWrite on `caretime_demo`. Put `/caretime_demo` before the query string in the Atlas driver URI. Percent-encode special characters in the credentials.
 2. In Render, create a [Blueprint](https://render.com/docs/blueprint-spec) from the repository containing `render.yaml`. Check that the service plan is Free. Supply the Atlas URI as `MONGODB_URI` in Render's secret form. Keep it out of source control, logs and screenshots.

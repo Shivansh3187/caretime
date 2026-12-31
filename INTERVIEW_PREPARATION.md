@@ -116,7 +116,9 @@ React state is enough for a few related views. A router would make sense if each
 
 ## Deployment and troubleshooting
 
-Build React, serve dist from Express, use a private MongoDB URL and strong session secret, then enable HTTPS at the trusted proxy. Configure production mode and verify the forwarded protocol. Check free plan limits before any optional deployment. Avoid running the demo seed against shared systems. This application has only been verified locally.
+[Caretime is hosted on Render](https://caretime-shivansh3187.onrender.com/) with a dedicated MongoDB Atlas database. Both services are in Singapore. Render builds React with Vite, runs the guarded demo seed and starts Express. The server listens on the port Render supplies and serves the client from dist. HTTPS terminates at the trusted proxy. The app keeps sessions and visits in MongoDB so they survive service restarts. The Render Environment page holds private values. Deployments are manual.
+
+The first build passed, but the server stopped because the Atlas connection had not been configured. After the private settings were saved, the updated commit passed Render's health check. The public /healthz endpoint returned HTTP 200, six doctors loaded and both roles could sign in and see the same seeded visit. The full booking and cancellation walkthrough used an isolated local database. Open the hosted app before the interview so the free service has time to wake up.
 
 | Symptom | First checks |
 | --- | --- |
